@@ -10,7 +10,12 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "CipherX Labs contributors" }]
+keywords = ["cybersecurity", "phishing", "threat-triage", "defensive-security"]
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/HridayaaBorhade/cipherx-labs"
+Issues = "https://github.com/HridayaaBorhade/cipherx-labs/issues"
 
 [project.scripts]
 cipherx = "cipherx.cli:main"

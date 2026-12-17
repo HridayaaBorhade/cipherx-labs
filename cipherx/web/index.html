@@ -19,8 +19,8 @@
   <main>
     <section class="intro">
       <p class="eyebrow">DEFENSIVE SECURITY TOOLKIT</p>
-      <h1>Threat triage,<br><span>without the guesswork.</span></h1>
-      <p class="lede">Review suspicious links, email text, and vulnerability reports with transparent, static indicators. Your input stays on this machine.</p>
+      <h1>Threat triage,<br><span>with signals you can inspect.</span></h1>
+      <p class="lede">Review suspicious links, email text, and vulnerability reports with transparent, static indicators. The dashboard runs locally by default; links are never opened.</p>
     </section>
 
     <section class="workspace" aria-label="Threat analysis workspace">
@@ -40,8 +40,11 @@
         </div>
 
         <label id="input-label" for="analysis-input">Suspicious URL</label>
-        <textarea id="analysis-input" spellcheck="false" rows="8" placeholder="Paste a URL to inspect…"></textarea>
-        <p id="input-hint" class="field-hint">Only the text structure is checked. CipherX never opens or fetches the URL.</p>
+        <textarea id="analysis-input" aria-describedby="input-hint input-count form-error" aria-required="true" spellcheck="false" rows="8" maxlength="2048" placeholder="Paste a URL to inspect…"></textarea>
+        <div class="field-meta">
+          <p id="input-hint" class="field-hint">Only the text structure is checked. CipherX never opens or fetches the URL.</p>
+          <p id="input-count" class="input-count" aria-live="polite">0 / 2,048</p>
+        </div>
         <div class="actions">
           <button id="analyze-button" class="primary-button"><span>Run analysis</span><span aria-hidden="true">→</span></button>
           <button id="clear-button" class="text-button">Clear</button>
@@ -67,7 +70,7 @@
             <div class="score-number"><span id="score">0</span><small>/100</small></div>
             <span id="severity" class="severity">LOW</span>
           </div>
-          <div class="score-track"><span id="score-fill"></span></div>
+          <progress id="score-fill" class="score-track" max="100" value="0" aria-label="Heuristic score"></progress>
           <h3 id="verdict" class="verdict"></h3>
           <p id="summary" class="summary"></p>
           <div class="indicators-heading"><h3>Signals observed</h3><span id="indicator-count">0</span></div>
