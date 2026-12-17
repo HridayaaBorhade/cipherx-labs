@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cipherx-labs"
+version = "0.1.0"
+description = "Local-first phishing and vulnerability triage tools"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "CipherX Labs contributors" }]
+dependencies = []
+
+[project.scripts]
+cipherx = "cipherx.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cipherx*"]
+
+[tool.setuptools.package-data]
+cipherx = ["web/*"]

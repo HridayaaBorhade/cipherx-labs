@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151b">
+  <title>CipherX Labs — Threat Triage</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="CipherX Labs home">
+      <span class="brand-mark">CX</span>
+      <span>CIPHERX <span class="muted">/ LABS</span></span>
+    </a>
+    <span class="local-badge"><span class="live-dot"></span> LOCAL ANALYSIS</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">DEFENSIVE SECURITY TOOLKIT</p>
+      <h1>Threat triage,<br><span>without the guesswork.</span></h1>
+      <p class="lede">Review suspicious links, email text, and vulnerability reports with transparent, static indicators. Your input stays on this machine.</p>
+    </section>
+
+    <section class="workspace" aria-label="Threat analysis workspace">
+      <div class="panel input-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ANALYSIS WORKSPACE</p>
+            <h2>Inspect an artifact</h2>
+          </div>
+          <span class="step-label">01 / INPUT</span>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Analysis type">
+          <button class="tab active" role="tab" aria-selected="true" data-kind="url">URL</button>
+          <button class="tab" role="tab" aria-selected="false" data-kind="email">EMAIL</button>
+          <button class="tab" role="tab" aria-selected="false" data-kind="vulnerability">VULNERABILITY</button>
+        </div>
+
+        <label id="input-label" for="analysis-input">Suspicious URL</label>
+        <textarea id="analysis-input" spellcheck="false" rows="8" placeholder="Paste a URL to inspect…"></textarea>
+        <p id="input-hint" class="field-hint">Only the text structure is checked. CipherX never opens or fetches the URL.</p>
+        <div class="actions">
+          <button id="analyze-button" class="primary-button"><span>Run analysis</span><span aria-hidden="true">→</span></button>
+          <button id="clear-button" class="text-button">Clear</button>
+        </div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </div>
+
+      <div class="panel result-panel" aria-live="polite">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ASSESSMENT</p>
+            <h2>Analysis result</h2>
+          </div>
+          <span class="step-label">02 / REVIEW</span>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <div class="scan-icon" aria-hidden="true"><span></span></div>
+          <h3>Ready when you are</h3>
+          <p>Choose an analysis type and submit input to see the indicators behind the result.</p>
+        </div>
+        <div id="result" hidden>
+          <div class="score-row">
+            <div class="score-number"><span id="score">0</span><small>/100</small></div>
+            <span id="severity" class="severity">LOW</span>
+          </div>
+          <div class="score-track"><span id="score-fill"></span></div>
+          <h3 id="verdict" class="verdict"></h3>
+          <p id="summary" class="summary"></p>
+          <div class="indicators-heading"><h3>Signals observed</h3><span id="indicator-count">0</span></div>
+          <ul id="indicators" class="indicator-list"></ul>
+          <p id="disclaimer" class="disclaimer"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-strip">
+      <div><span class="method-icon">01</span><p><strong>Static by design</strong><br>No links opened. No files executed.</p></div>
+      <div><span class="method-icon">02</span><p><strong>Explainable signals</strong><br>See what influenced each score.</p></div>
+      <div><span class="method-icon">03</span><p><strong>Human-led decisions</strong><br>Use results as triage, not proof.</p></div>
+    </section>
+  </main>
+  <footer><span>CIPHERX LABS</span><span>LOCAL-FIRST · DEFENSIVE SECURITY</span></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
